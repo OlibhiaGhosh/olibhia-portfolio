@@ -11,8 +11,10 @@ export const DATA = {
     "Full Stack Developer and Technical Writer. I love building projects and making open source contributions.",
   summary:
     "I started my journey as a developer in 2023. I have a passion for writing and sharing my knowledge with the community. I also love building projects and contributing to open source. I'm currently looking for new opportunities.",
-  avatarUrl: "./myself.jpg",
+  avatarUrl: "./myself.jpeg",
   skills: [
+    "Generative AI",
+    "RAG",
     "React",
     "Next.js",
     "Typescript",
@@ -25,14 +27,11 @@ export const DATA = {
     "Prisma",
     "Postman",
     "JavaScript",
-    "HTML",
-    "CSS",
     "TailwindCSS",
     "Websockets",
     "Docker",
     "Git",
     "Java",
-    "C",
   ],
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
@@ -113,6 +112,60 @@ export const DATA = {
     },
   ],
   projects: [
+    {
+      title: "NyayLens",
+      href: "https://github.com/OlibhiaGhosh/nyayalens",
+      dates: "Oct 2026",
+      active: true,
+      description:
+        "An offline AI assistant that explains loan and rent contracts in Bengali, Hindi or English. Snap a photo and it redacts Aadhaar/PAN, highlights risky clauses, computes the real repayment and APR, answers voice questions and drafts a letter asking for fairer terms, all on-device with Gemma 4.",
+      technologies: [
+        "Python",
+        "FastAPI",
+        "Gemma 4",
+        "Ollama",
+        "Tesseract OCR",
+        "OpenCV",
+        "React",
+        "TailwindCSS",
+      ],
+      links: [
+        {
+          type: "Source",
+          href: "https://github.com/OlibhiaGhosh/nyayalens",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "",
+      video: "",
+    },
+    {
+      title: "BharatVoiceAI",
+      href: "https://github.com/OlibhiaGhosh/BharatVoiceAI",
+      dates: "Aug 2026 - Sep 2026",
+      active: true,
+      description:
+        "A voice-first customer support assistant for Indian languages, with Sarvam speech-to-text and text-to-speech on top of an advanced RAG retrieval pipeline.",
+      technologies: [
+        "React",
+        "Typescript",
+        "Fastify",
+        "Sarvam AI",
+        "QdrantDB",
+        "NeonDB",
+        "Drizzle ORM",
+        "TailwindCSS",
+      ],
+      links: [
+        {
+          type: "Source",
+          href: "https://github.com/OlibhiaGhosh/BharatVoiceAI",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "",
+      video: "",
+    },
     {
       title: "Chatroom Application",
       href: "https://github.com/OlibhiaGhosh/Chatroom",
@@ -208,28 +261,6 @@ export const DATA = {
       video: "",
     },
     {
-      title: "Swag Store",
-      href: "https://swagstore.vercel.app/",
-      dates: "April 2025 to May 2025",
-      active: true,
-      description: "Developed a Swag Store using React and Redux.",
-      technologies: ["React", "Typescript", "Redux", "TailwindCSS"],
-      links: [
-        {
-          type: "Website",
-          href: "https://swagstore.vercel.app/",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "Source",
-          href: "https://github.com/OlibhiaGhosh/Product-store",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-      image: "/project-2.png",
-      video: "",
-    },
-    {
       title: "AI Project Guide",
       href: "https://ai-project-guide-pv6fmz6je-olibhia-ghoshs-projects.vercel.app/",
       dates: "July 2025",
@@ -252,42 +283,15 @@ export const DATA = {
       image: "/project-3.png",
       video: "",
     },
+  ],
+  hackathons: [
     {
-      title: "Slack Bot",
-      href: "https://github.com/OlibhiaGhosh/Slack-bot",
-      dates: "Jan 2024 - Feb 2024",
-      active: true,
-      description:
-        "A Slack Bot built with Node.js and the Slack Bolt API to automate tasks and enhance team communication.",
-      technologies: ["Node.js", "Slack API", "JavaScript", "GitHub"],
-      links: [
-        {
-          type: "Source",
-          href: "https://github.com/OlibhiaGhosh/Slack-bot",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-      image: "/project-4.png",
-      video: "",
-    },
-    {
-      title: "Google Drive Integration",
-      href: "https://github.com/OlibhiaGhosh/Google-Drive-API-App",
-      dates: "April 2023 - September 2023",
-      active: true,
-      description:
-        "Developed a Project using Google drive API to store and retrieve files.",
-      technologies: ["Node.js", "Google Drive API", "JavaScript", "GitHub"],
-      links: [
-        {
-          type: "Source",
-          href: "https://github.com/OlibhiaGhosh/Google-Drive-API-App",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-      image: "/project-5.png",
-      video: "",
+      title: "MLH Hack Day",
+      dates: "",
+      location: "",
+      description: "Won MLH Hack Day.",
+      image: "",
+      links: [],
     },
   ],
-  hackathons: [],
 } as const;

@@ -6,6 +6,9 @@ import { ProjectCard } from "@/components/project-card";
 import { ResumeCard } from "@/components/resume-card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Icons } from "@/components/icons";
+import { SendIcon } from "lucide-react";
 import { DATA } from "@/data/resume";
 import Link from "next/link";
 import { useState } from "react";
@@ -224,157 +227,113 @@ export default function Page() {
           </div>
         </div>
       </section>
-      {/* <section id="hackathons">
-        <div className="space-y-12 w-full py-12">
+      <section id="hackathons">
+        <div className="flex min-h-0 flex-col gap-y-3">
           <BlurFade delay={BLUR_FADE_DELAY * 13}>
-            <div className="flex flex-col items-center justify-center space-y-4 text-center">
-              <div className="space-y-2">
-                <div className="inline-block rounded-lg bg-foreground text-background px-3 py-1 text-sm">
-                  Hackathons
-                </div>
-                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
-                  I like building things
-                </h2>
-                <p className="text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  During my time in university, I attended{" "}
-                  {DATA.hackathons.length}+ hackathons. People from around the
-                  country would come together and build incredible things in 2-3
-                  days. It was eye-opening to see the endless possibilities
-                  brought to life by a group of motivated and passionate
-                  individuals.
-                </p>
-              </div>
-            </div>
+            <h2 className="text-xl font-bold">Hackathons</h2>
           </BlurFade>
           <BlurFade delay={BLUR_FADE_DELAY * 14}>
-            <ul className="mb-4 ml-4 divide-y divide-dashed border-l">
-              {DATA.hackathons.map((project, id) => (
-                <BlurFade
+            <ul className="ml-4 divide-y divide-dashed border-l">
+              {DATA.hackathons.map((project) => (
+                <HackathonCard
                   key={project.title + project.dates}
-                  delay={BLUR_FADE_DELAY * 15 + id * 0.05}
-                >
-                  <HackathonCard
-                    title={project.title}
-                    description={project.description}
-                    location={project.location}
-                    dates={project.dates}
-                    image={project.image}
-                    links={project.links}
-                  />
-                </BlurFade>
+                  title={project.title}
+                  description={project.description}
+                  location={project.location}
+                  dates={project.dates}
+                  image={project.image}
+                  links={project.links}
+                />
               ))}
             </ul>
           </BlurFade>
         </div>
-      </section> */}
+      </section>
       <section id="contact">
-        <div className="flex items-center justify-center px-4 md:px-6 w-full py-8">
-          <BlurFade delay={BLUR_FADE_DELAY * 16} className="w-full max-w-2xl">
-            <div className="space-y-6 flex flex-col items-center">
-              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-center">
-                Get in Touch
-              </h2>
-              <p className="max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed text-center">
-                Want to chat? Just shoot me a dm{" "}
-                <Link
-                  href={DATA.contact.social.X.url}
-                  className="text-blue-500 hover:underline"
-                >
-                  with a direct question on twitter
-                </Link>{" "}
-                or send a message through the following form. I&apos;m always
-                open to new opportunities and collaborations.
-              </p>
-                <form
-  action="#"
-  className="space-y-6 rounded-xl shadow-lg p-8 border border-gray-300 w-full bg-white/80 backdrop-blur-md dark:border-gray-700 dark:bg-black/60"
-  onSubmit={(e) => {
-    e.preventDefault();
-    handleSubmit();
-  }}
->
-  <div>
-    <label
-      htmlFor="from"
-      className="block mb-2 text-sm font-medium text-gray-900 text-left dark:text-gray-200"
-    >
-      Your email
-    </label>
-    <input
-      type="email"
-      id="from"
-      name="from"
-      className="block w-full p-3 text-sm text-gray-900 bg-white rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-white/10 dark:border-gray-700 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-      placeholder="name@domain.com"
-      value={contactFormData.from}
-      onChange={handleonChange}
-      required
-    />
-  </div>
-  <div>
-    <label
-      htmlFor="name"
-      className="block mb-2 text-sm font-medium text-gray-900 text-left dark:text-gray-200"
-    >
-      Your name
-    </label>
-    <input
-      type="text"
-      id="name"
-      name="name"
-      className="block w-full p-3 text-sm text-gray-900 bg-white rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-white/10 dark:border-gray-700 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-      placeholder="John Doe"
-      value={contactFormData.name}
-      onChange={handleonChange}
-      required
-    />
-  </div>
-  <div>
-    <label
-      htmlFor="subject"
-      className="block mb-2 text-sm font-medium text-gray-900 text-left dark:text-gray-200"
-    >
-      Subject
-    </label>
-    <input
-      type="text"
-      id="subject"
-      name="subject"
-      className="block w-full p-3 text-sm text-gray-900 bg-white rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-white/10 dark:border-gray-700 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-      placeholder="Drop the subject here"
-      value={contactFormData.subject}
-      onChange={handleonChange}
-      required
-    />
-  </div>
-  <div>
-    <label
-      htmlFor="content"
-      className="block mb-2 text-sm font-medium text-gray-900 text-left dark:text-gray-200"
-    >
-      Your message
-    </label>
-    <textarea
-      id="content"
-      name="content"
-      rows={6}
-      className="block w-full p-3 text-sm text-gray-900 bg-white rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-white/10 dark:border-gray-700 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-      placeholder="Leave the message here..."
-      value={contactFormData.content}
-      onChange={handleonChange}
-      required
-    />
-  </div>
-  <div className="w-full flex justify-center">
-    <button
-      type="submit"
-      className="py-3 px-6 text-sm font-medium text-white rounded-lg bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-300 transition"
-    >
-      Send message
-    </button>
-  </div>
-</form>
-
+        <div className="w-full py-12">
+          <BlurFade delay={BLUR_FADE_DELAY * 16}>
+            <div className="mx-auto max-w-xl space-y-6">
+              <div className="space-y-2 text-center">
+                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
+                  Get in Touch
+                </h2>
+                <p className="text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                  Open to new opportunities and collaborations. Drop a quick
+                  note below or reach me directly.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <Link href={`mailto:${DATA.contact.email}`}>
+                  <Badge variant="secondary" className="flex gap-2 px-3 py-1">
+                    <Icons.email className="size-3" />
+                    {DATA.contact.email}
+                  </Badge>
+                </Link>
+                {Object.values(DATA.contact.social)
+                  .filter((social) => social.navbar)
+                  .map((social) => (
+                    <Link key={social.name} href={social.url} target="_blank">
+                      <Badge variant="secondary" className="flex gap-2 px-3 py-1">
+                        <social.icon className="size-3" />
+                        {social.name}
+                      </Badge>
+                    </Link>
+                  ))}
+              </div>
+              <form
+                className="space-y-3 rounded-xl border bg-card p-4 shadow-sm sm:p-6"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  handleSubmit();
+                }}
+              >
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <input
+                    type="text"
+                    name="name"
+                    aria-label="Your name"
+                    className="h-10 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                    placeholder="Your name"
+                    value={contactFormData.name}
+                    onChange={handleonChange}
+                    required
+                  />
+                  <input
+                    type="email"
+                    name="from"
+                    aria-label="Your email"
+                    className="h-10 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                    placeholder="you@domain.com"
+                    value={contactFormData.from}
+                    onChange={handleonChange}
+                    required
+                  />
+                </div>
+                <input
+                  type="text"
+                  name="subject"
+                  aria-label="Subject"
+                  className="h-10 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                  placeholder="Subject"
+                  value={contactFormData.subject}
+                  onChange={handleonChange}
+                  required
+                />
+                <textarea
+                  name="content"
+                  aria-label="Your message"
+                  rows={4}
+                  className="min-h-[100px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring resize-none"
+                  placeholder="Your message..."
+                  value={contactFormData.content}
+                  onChange={handleonChange}
+                  required
+                />
+                <Button type="submit" className="w-full gap-2" disabled={loading}>
+                  {loading ? "Sending..." : "Send message"}
+                  {!loading && <SendIcon className="size-4" />}
+                </Button>
+              </form>
             </div>
           </BlurFade>
         </div>

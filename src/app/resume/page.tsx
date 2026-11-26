@@ -4,7 +4,7 @@ import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
 
 const BLUR_FADE_DELAY = 0.04;
-const RESUME_PDF = "/resume.pdf";
+const RESUME_PDF = "/Olibhia_Ghosh_Resume.pdf";
 
 const Resume = () => {
   return (

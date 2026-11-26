@@ -136,7 +136,7 @@ export const DATA = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "",
+      image: "/nyaylens_cover.png",
       video: "",
     },
     {
@@ -163,7 +163,7 @@ export const DATA = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "",
+      image: "/bharatvoice_cover.png",
       video: "",
     },
     {
@@ -290,7 +290,7 @@ export const DATA = {
       dates: "",
       location: "",
       description: "Won MLH Hack Day.",
-      image: "",
+      image: "/mlh_logo.png",
       links: [],
     },
   ],

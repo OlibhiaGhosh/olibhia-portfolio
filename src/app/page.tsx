@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Icons } from "@/components/icons";
 import { SendIcon } from "lucide-react";
 import { DATA } from "@/data/resume";
+import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { useState } from "react";
 import Markdown from "react-markdown";
@@ -17,8 +18,14 @@ import axios from "axios";
 
 const BLUR_FADE_DELAY = 0.04;
 
+const labelClass =
+  "text-[11px] font-medium uppercase tracking-wider text-muted-foreground";
+const fieldClass =
+  "h-11 w-full rounded-xl border border-transparent bg-muted/60 px-4 text-sm outline-none transition-all duration-200 ease-out placeholder:text-muted-foreground/50 hover:bg-muted focus:border-border focus:bg-background focus:shadow-[0_0_0_4px_hsl(var(--muted))]";
+
 export default function Page() {
   const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sent" | "error">("idle");
   const [contactFormData, setContactFormData] = useState({
     from: "",
     name: "",
@@ -50,13 +57,14 @@ export default function Page() {
     };
     try {
       setLoading(true);
+      setStatus("idle");
       const response = await axios.post(
         "https://api.emailjs.com/api/v1.0/email/send",
         data
       );
       console.log("Response from emailjs: ", response);
       if (response.status === 200) {
-        alert("Message sent successfully!");
+        setStatus("sent");
         setContactFormData({
           from: "",
           name: "",
@@ -65,10 +73,11 @@ export default function Page() {
           time: Date.now(),
         });
       } else {
-        alert("Failed to send message. Please try again later.");
+        setStatus("error");
       }
     } catch (error) {
       console.log("Error on sending message", error);
+      setStatus("error");
     } finally{
       setLoading(false);
     }
@@ -252,88 +261,125 @@ export default function Page() {
       <section id="contact">
         <div className="w-full py-12">
           <BlurFade delay={BLUR_FADE_DELAY * 16}>
-            <div className="mx-auto max-w-xl space-y-6">
-              <div className="space-y-2 text-center">
-                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
-                  Get in Touch
-                </h2>
-                <p className="text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  Open to new opportunities and collaborations. Drop a quick
-                  note below or reach me directly.
-                </p>
-              </div>
-              <div className="flex flex-wrap items-center justify-center gap-2">
-                <Link href={`mailto:${DATA.contact.email}`}>
-                  <Badge variant="secondary" className="flex gap-2 px-3 py-1">
-                    <Icons.email className="size-3" />
-                    {DATA.contact.email}
-                  </Badge>
+            <div className="space-y-3 text-center">
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
+                Get in Touch
+              </h2>
+              <p className="mx-auto max-w-[520px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                Open to new opportunities and collaborations. Drop a quick note
+                below or email me at{" "}
+                <Link
+                  href={`mailto:${DATA.contact.email}`}
+                  className="font-medium text-foreground underline-offset-4 hover:underline"
+                >
+                  {DATA.contact.email}
                 </Link>
-                {Object.values(DATA.contact.social)
-                  .filter((social) => social.navbar)
-                  .map((social) => (
-                    <Link key={social.name} href={social.url} target="_blank">
-                      <Badge variant="secondary" className="flex gap-2 px-3 py-1">
-                        <social.icon className="size-3" />
-                        {social.name}
-                      </Badge>
-                    </Link>
-                  ))}
-              </div>
-              <form
-                className="space-y-3 rounded-xl border bg-card p-4 shadow-sm sm:p-6"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  handleSubmit();
-                }}
-              >
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                .
+              </p>
+            </div>
+          </BlurFade>
+          <BlurFade delay={BLUR_FADE_DELAY * 17}>
+            <form
+              className="mx-auto mt-10 w-full max-w-lg space-y-5 rounded-2xl border bg-card/50 p-5 text-left shadow-[0_1px_2px_rgba(0,0,0,.03),0_8px_32px_-12px_rgba(0,0,0,.08)] backdrop-blur-sm transition-shadow duration-300 hover:shadow-[0_1px_2px_rgba(0,0,0,.03),0_16px_48px_-16px_rgba(0,0,0,.12)] dark:shadow-[0_-20px_80px_-20px_#ffffff10_inset] sm:p-7"
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleSubmit();
+              }}
+            >
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <label className="space-y-1.5">
+                  <span className={labelClass}>Name</span>
                   <input
                     type="text"
                     name="name"
-                    aria-label="Your name"
-                    className="h-10 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-                    placeholder="Your name"
+                    className={fieldClass}
+                    placeholder="Jane Doe"
                     value={contactFormData.name}
                     onChange={handleonChange}
                     required
                   />
+                </label>
+                <label className="space-y-1.5">
+                  <span className={labelClass}>Email</span>
                   <input
                     type="email"
                     name="from"
-                    aria-label="Your email"
-                    className="h-10 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                    className={fieldClass}
                     placeholder="you@domain.com"
                     value={contactFormData.from}
                     onChange={handleonChange}
                     required
                   />
-                </div>
+                </label>
+              </div>
+              <label className="block space-y-1.5">
+                <span className={labelClass}>Subject</span>
                 <input
                   type="text"
                   name="subject"
-                  aria-label="Subject"
-                  className="h-10 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-                  placeholder="Subject"
+                  className={fieldClass}
+                  placeholder="What's this about?"
                   value={contactFormData.subject}
                   onChange={handleonChange}
                   required
                 />
+              </label>
+              <label className="block space-y-1.5">
+                <span className={labelClass}>Message</span>
                 <textarea
                   name="content"
-                  aria-label="Your message"
-                  rows={4}
-                  className="min-h-[100px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring resize-none"
-                  placeholder="Your message..."
+                  rows={5}
+                  className={cn(fieldClass, "h-auto resize-none py-3")}
+                  placeholder="Say hello..."
                   value={contactFormData.content}
                   onChange={handleonChange}
                   required
                 />
-                <Button type="submit" className="w-full gap-2" disabled={loading}>
+              </label>
+              <div className="flex flex-col-reverse items-center gap-3 pt-2 sm:flex-row sm:justify-between">
+                <p
+                  aria-live="polite"
+                  className={cn(
+                    "text-xs",
+                    status === "error" ? "text-red-500" : "text-muted-foreground"
+                  )}
+                >
+                  {status === "sent"
+                    ? "Thanks! Your message is on its way."
+                    : status === "error"
+                    ? "Something went wrong. Please try again."
+                    : "I usually reply within a day or two."}
+                </p>
+                <Button
+                  type="submit"
+                  className="group h-11 w-full gap-2 rounded-full px-6 transition-all duration-200 hover:shadow-lg active:scale-[0.98] sm:w-auto"
+                  disabled={loading}
+                >
                   {loading ? "Sending..." : "Send message"}
-                  {!loading && <SendIcon className="size-4" />}
+                  {!loading && (
+                    <SendIcon className="size-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  )}
                 </Button>
-              </form>
+              </div>
+            </form>
+          </BlurFade>
+          <BlurFade delay={BLUR_FADE_DELAY * 18}>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
+              {Object.values(DATA.contact.social)
+                .filter((social) => social.navbar)
+                .map((social) => (
+                  <Link
+                    key={social.name}
+                    href={social.url}
+                    target="_blank"
+                    aria-label={social.name}
+                    title={social.name}
+                    className="flex items-center gap-2 rounded-full border bg-card/50 px-3.5 py-1.5 text-xs text-muted-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/20 hover:text-foreground hover:shadow-sm"
+                  >
+                    <social.icon className="size-3.5" />
+                    {social.name}
+                  </Link>
+                ))}
             </div>
           </BlurFade>
         </div>

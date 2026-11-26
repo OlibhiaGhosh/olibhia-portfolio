@@ -19,9 +19,9 @@ import axios from "axios";
 const BLUR_FADE_DELAY = 0.04;
 
 const labelClass =
-  "text-[11px] font-medium uppercase tracking-wider text-muted-foreground";
+  "text-[11px] font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-300";
 const fieldClass =
-  "h-11 w-full rounded-xl border border-transparent bg-muted/60 px-4 text-sm outline-none transition-all duration-200 ease-out placeholder:text-muted-foreground/50 hover:bg-muted focus:border-border focus:bg-background focus:shadow-[0_0_0_4px_hsl(var(--muted))]";
+  "h-11 w-full rounded-xl border border-indigo-100/70 bg-white/80 px-4 dark:border-white/5 dark:bg-white/5 text-sm text-foreground outline-none transition-all duration-200 ease-out placeholder:text-slate-500 dark:placeholder:text-slate-400 hover:bg-muted focus:border-border focus:bg-background focus:shadow-[0_0_0_4px_hsl(var(--muted))]";
 
 export default function Page() {
   const [loading, setLoading] = useState(false);
@@ -280,7 +280,7 @@ export default function Page() {
           </BlurFade>
           <BlurFade delay={BLUR_FADE_DELAY * 17}>
             <form
-              className="mx-auto mt-10 w-full max-w-lg space-y-5 rounded-2xl border bg-card/50 p-5 text-left shadow-[0_1px_2px_rgba(0,0,0,.03),0_8px_32px_-12px_rgba(0,0,0,.08)] backdrop-blur-sm transition-shadow duration-300 hover:shadow-[0_1px_2px_rgba(0,0,0,.03),0_16px_48px_-16px_rgba(0,0,0,.12)] dark:shadow-[0_-20px_80px_-20px_#ffffff10_inset] sm:p-7"
+              className="mx-auto mt-10 w-full max-w-lg space-y-5 rounded-2xl border border-indigo-100 bg-gradient-to-br from-indigo-50 via-white to-violet-50 p-5 dark:border-indigo-900/50 dark:from-indigo-950/50 dark:via-background dark:to-violet-950/40 text-left shadow-[0_1px_2px_rgba(0,0,0,.03),0_8px_32px_-12px_rgba(0,0,0,.08)] backdrop-blur-sm transition-shadow duration-300 hover:shadow-[0_1px_2px_rgba(0,0,0,.03),0_16px_48px_-16px_rgba(0,0,0,.12)] dark:shadow-[0_-20px_80px_-20px_#ffffff10_inset] sm:p-7"
               onSubmit={(e) => {
                 e.preventDefault();
                 handleSubmit();

@@ -74,7 +74,7 @@ export default function RootLayout({
         )}
         style={{ fontFamily: "Geist Sans, sans-serif" }}
       >
-        <ThemeProvider attribute="class" defaultTheme="light">
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <TooltipProvider delayDuration={0}>
             {children}
             <Navbar />

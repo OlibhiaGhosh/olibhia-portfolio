@@ -146,3 +146,53 @@ code[data-line-numbers-max-digits="2"] > [data-line]::before {
 code[data-line-numbers-max-digits="3"] > [data-line]::before {
   width: 3rem;
 }
+/* ── Indigo tint system (matches the contact section) ─────────────── */
+@layer components {
+  /* Soft gradient surface for cards */
+  .tint-surface {
+    @apply border border-indigo-100/80 bg-card transition-all duration-300 ease-out
+      shadow-[inset_0_1px_0_rgba(255,255,255,.9),inset_0_0_32px_-10px_rgba(99,102,241,.22),0_1px_2px_rgba(0,0,0,.04),0_10px_28px_-16px_rgba(79,70,229,.30)]
+      dark:border-indigo-900/40
+      dark:shadow-[inset_0_1px_0_rgba(255,255,255,.05),inset_0_0_40px_-12px_rgba(129,140,248,.22),0_10px_30px_-18px_rgba(99,102,241,.40)];
+  }
+  .tint-surface-hover {
+    @apply hover:-translate-y-0.5 hover:border-indigo-200/80
+      hover:shadow-[inset_0_1px_0_rgba(255,255,255,.9),inset_0_0_40px_-10px_rgba(99,102,241,.30),0_1px_2px_rgba(0,0,0,.04),0_18px_44px_-16px_rgba(79,70,229,.45)]
+      dark:hover:border-indigo-800/60
+      dark:hover:shadow-[inset_0_1px_0_rgba(255,255,255,.06),inset_0_0_48px_-12px_rgba(129,140,248,.32),0_16px_44px_-16px_rgba(99,102,241,.55)];
+  }
+
+  /* Subtle row highlight (work / education list items) */
+  .tint-row {
+    @apply rounded-xl border border-transparent p-2 -mx-2 transition-all duration-300 ease-out
+      hover:border-indigo-100/80 hover:shadow-[inset_0_0_24px_-8px_rgba(99,102,241,.25),0_8px_24px_-16px_rgba(79,70,229,.35)]
+      dark:hover:border-indigo-900/50 dark:hover:shadow-[inset_0_0_28px_-8px_rgba(129,140,248,.22),0_8px_28px_-16px_rgba(99,102,241,.45)];
+  }
+
+
+
+  /* Section heading with a small gradient accent bar */
+  /* Section heading: normal text, soft indigo halo behind it */
+  .section-title {
+    @apply text-xl font-bold transition-[text-shadow] duration-500 ease-out;
+    text-shadow: 0 0 18px rgba(99, 102, 241, 0.28);
+  }
+  .dark .section-title {
+    text-shadow: 0 0 20px rgba(129, 140, 248, 0.45);
+  }
+  section:hover .section-title {
+    text-shadow: 0 0 22px rgba(99, 102, 241, 0.45);
+  }
+  .dark section:hover .section-title {
+    text-shadow: 0 0 26px rgba(129, 140, 248, 0.65);
+  }
+
+  /* Ring around avatars / logos */
+  .tint-ring {
+    @apply ring-2 ring-indigo-100 ring-offset-2 ring-offset-background dark:ring-indigo-900/60;
+  }
+}
+
+::selection {
+  @apply bg-indigo-200/70 text-indigo-950 dark:bg-indigo-500/40 dark:text-white;
+}

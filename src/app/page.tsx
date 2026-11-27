@@ -11,6 +11,7 @@ import { Icons } from "@/components/icons";
 import { SendIcon } from "lucide-react";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
+import { tintChip } from "@/lib/tint";
 import Link from "next/link";
 import { useState } from "react";
 import Markdown from "react-markdown";
@@ -101,7 +102,7 @@ export default function Page() {
               />
             </div>
             <BlurFade delay={BLUR_FADE_DELAY}>
-              <Avatar className="size-28 border">
+              <Avatar className="size-28 border tint-ring shadow-[0_8px_30px_-10px_rgba(79,70,229,.45)]">
                 <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
                 <AvatarFallback>{DATA.initials}</AvatarFallback>
               </Avatar>
@@ -112,7 +113,7 @@ export default function Page() {
       
       <section id="about">
         <BlurFade delay={BLUR_FADE_DELAY * 3}>
-          <h2 className="text-xl font-bold">About</h2>
+          <h2 className="section-title">About</h2>
         </BlurFade>
         <BlurFade delay={BLUR_FADE_DELAY * 4}>
           <Markdown className="prose max-w-full text-pretty font-sans text-sm text-muted-foreground dark:prose-invert">
@@ -123,7 +124,7 @@ export default function Page() {
       <section id="work">
         <div className="flex min-h-0 flex-col gap-y-3">
           <BlurFade delay={BLUR_FADE_DELAY * 5}>
-            <h2 className="text-xl font-bold">Work Experience</h2>
+            <h2 className="section-title">Work Experience</h2>
           </BlurFade>
           {DATA.work.map((work, id) => (
             <BlurFade
@@ -148,7 +149,7 @@ export default function Page() {
       {/* <section id="resume">
         <div className="flex min-h-0 flex-col gap-y-3">
           <BlurFade delay={BLUR_FADE_DELAY * 5}>
-            <h2 className="text-xl font-bold">Resume</h2>
+            <h2 className="section-title">Resume</h2>
           </BlurFade>
             <BlurFade
               key="resume-link"
@@ -161,7 +162,7 @@ export default function Page() {
       <section id="education">
         <div className="flex min-h-0 flex-col gap-y-3">
           <BlurFade delay={BLUR_FADE_DELAY * 7}>
-            <h2 className="text-xl font-bold">Education</h2>
+            <h2 className="section-title">Education</h2>
           </BlurFade>
           {DATA.education.map((education, id) => (
             <BlurFade
@@ -184,12 +185,12 @@ export default function Page() {
       <section id="skills">
         <div className="flex min-h-0 flex-col gap-y-3">
           <BlurFade delay={BLUR_FADE_DELAY * 9}>
-            <h2 className="text-xl font-bold">Skills</h2>
+            <h2 className="section-title">Skills</h2>
           </BlurFade>
           <div className="flex flex-wrap gap-1">
             {DATA.skills.map((skill, id) => (
               <BlurFade key={skill} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
-                <Badge key={skill}>{skill}</Badge>
+                <Badge key={skill} className={tintChip}>{skill}</Badge>
               </BlurFade>
             ))}
           </div>
@@ -239,10 +240,10 @@ export default function Page() {
       <section id="hackathons">
         <div className="flex min-h-0 flex-col gap-y-3">
           <BlurFade delay={BLUR_FADE_DELAY * 13}>
-            <h2 className="text-xl font-bold">Hackathons</h2>
+            <h2 className="section-title">Hackathons</h2>
           </BlurFade>
           <BlurFade delay={BLUR_FADE_DELAY * 14}>
-            <ul className="ml-4 divide-y divide-dashed border-l">
+            <ul className="ml-4 divide-y divide-dashed divide-indigo-100 border-l-2 border-indigo-200/80 dark:divide-indigo-900/50 dark:border-indigo-800/60">
               {DATA.hackathons.map((project) => (
                 <HackathonCard
                   key={project.title + project.dates}
@@ -374,7 +375,7 @@ export default function Page() {
                     target="_blank"
                     aria-label={social.name}
                     title={social.name}
-                    className="flex items-center gap-2 rounded-full border bg-card/50 px-3.5 py-1.5 text-xs text-muted-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/20 hover:text-foreground hover:shadow-sm"
+                    className="flex items-center gap-2 rounded-full border bg-card/50 px-3.5 py-1.5 text-xs text-muted-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-200 hover:text-foreground hover:shadow-[0_6px_18px_-8px_rgba(79,70,229,.55)] dark:hover:border-indigo-800/60 dark:hover:shadow-[0_6px_20px_-8px_rgba(129,140,248,.6)]"
                   >
                     <social.icon className="size-3.5" />
                     {social.name}

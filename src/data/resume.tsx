@@ -5,10 +5,10 @@ export const DATA = {
   name: "Olibhia Ghosh",
   initials: "OG",
   url: "https://dev.to/olibhiaghosh",
-  location: "San Francisco, CA",
+  location: "Kolkata, India",
   locationLink: "https://www.google.com/maps/place/kolkata",
   description:
-    "Full Stack Developer and Technical Writer. I love building projects and making open source contributions.",
+    "Gen AI Developer, Full Stack Developer and Technical Writer. I love building projects and making open source contributions.",
   summary:
     "I started my journey as a developer in 2023. I have a passion for writing and sharing my knowledge with the community. I also love building projects and contributing to open source. I'm currently looking for new opportunities.",
   avatarUrl: "./myself.jpeg",
